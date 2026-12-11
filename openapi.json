@@ -229,6 +229,7 @@
           },
           "addressL2": {
             "type": "string",
+            "description": "Area, locality, or landmark (recommended alongside addressL1, city, state, and companyName for full multi-lender offer coverage).",
             "example": "Near EcoWorld Tech Park"
           }
         }
@@ -1148,6 +1149,7 @@
                       "city": "Bengaluru",
                       "state": "Karnataka",
                       "addressL1": "Flat 402, Green Glen Layout, Bellandur",
+                      "addressL2": "Near EcoWorld Tech Park",
                       "termsAccepted": true
                     }
                   }
@@ -1496,6 +1498,7 @@
                       "city": "Bengaluru",
                       "state": "Karnataka",
                       "addressL1": "Flat 402, Green Glen Layout, Bellandur",
+                      "addressL2": "Near EcoWorld Tech Park",
                       "termsAccepted": true
                     }
                   }

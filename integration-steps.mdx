@@ -62,7 +62,7 @@ POST {baseURL}/v1/partner/journey/initiate
 | `city` | string | Yes | City name (e.g. `"Bengaluru"`) |
 | `state` | string | Yes | Valid full Indian state name (e.g. `"Karnataka"`, `"Maharashtra"` — avoid abbreviations) |
 | `addressL1` | string | Yes | Residential / operational address line 1 |
-| `addressL2` | string | No | Landmark or building name (optional) |
+| `addressL2` | string | Conditional | Area, locality, or landmark (recommended for full multi-lender offer coverage on Personal & Pocket loans) |
 | `loanAmountRequired` | number | No | Desired loan amount in INR (e.g. `150000`); optional at initiation |
 | `termsAccepted` | boolean | Yes | Must be `true`. Confirms explicit borrower consent for credit bureau checks and sharing profile data with lending partners. |
 
@@ -97,6 +97,7 @@ curl --request POST \
       "city": "Bengaluru",
       "state": "Karnataka",
       "addressL1": "Flat 402, Green Glen Layout, Bellandur",
+      "addressL2": "Near EcoWorld Tech Park",
       "termsAccepted": true
     }
   }'

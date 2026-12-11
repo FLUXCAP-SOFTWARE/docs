@@ -649,7 +649,7 @@
             "method": "POST",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"channel\": \"API_HOSTED\",\n  \"productCode\": \"ONLINE_PERSONAL\",\n  \"mobile\": \"9876543210\",\n  \"customer\": {\n    \"firstName\": \"Rahul\",\n    \"lastName\": \"Sharma\",\n    \"pan\": \"ABCDE1234F\",\n    \"dob\": \"1992-06-15\",\n    \"gender\": \"MALE\",\n    \"employmentType\": \"salaried\",\n    \"companyName\": \"Acme Solutions Pvt Ltd\",\n    \"personalEmail\": \"rahul.sharma@example.com\",\n    \"pinCode\": \"560001\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"addressL1\": \"Flat 402, Green Glen Layout, Bellandur\",\n    \"monthlyIncome\": 65000,\n    \"loanAmountRequired\": 150000,\n    \"termsAccepted\": true\n  }\n}",
+              "raw": "{\n  \"channel\": \"API_HOSTED\",\n  \"productCode\": \"ONLINE_PERSONAL\",\n  \"mobile\": \"9876543210\",\n  \"customer\": {\n    \"firstName\": \"Rahul\",\n    \"lastName\": \"Sharma\",\n    \"pan\": \"ABCDE1234F\",\n    \"dob\": \"1992-06-15\",\n    \"gender\": \"MALE\",\n    \"employmentType\": \"salaried\",\n    \"companyName\": \"Acme Solutions Pvt Ltd\",\n    \"personalEmail\": \"rahul.sharma@example.com\",\n    \"pinCode\": \"560001\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"addressL1\": \"Flat 402, Green Glen Layout, Bellandur\",\n    \"addressL2\": \"Near EcoWorld Tech Park\",\n    \"monthlyIncome\": 65000,\n    \"loanAmountRequired\": 150000,\n    \"termsAccepted\": true\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2017,7 +2017,7 @@
             "method": "POST",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"channel\": \"API_HEADLESS\",\n  \"productCode\": \"ONLINE_PERSONAL\",\n  \"mobile\": \"9876543210\",\n  \"customer\": {\n    \"firstName\": \"Rahul\",\n    \"lastName\": \"Sharma\",\n    \"pan\": \"ABCDE1234F\",\n    \"dob\": \"1992-06-15\",\n    \"gender\": \"MALE\",\n    \"employmentType\": \"salaried\",\n    \"companyName\": \"Acme Solutions Pvt Ltd\",\n    \"personalEmail\": \"rahul.sharma@example.com\",\n    \"pinCode\": \"560001\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"addressL1\": \"Flat 402, Green Glen Layout, Bellandur\",\n    \"monthlyIncome\": 65000,\n    \"loanAmountRequired\": 150000,\n    \"termsAccepted\": true\n  }\n}",
+              "raw": "{\n  \"channel\": \"API_HEADLESS\",\n  \"productCode\": \"ONLINE_PERSONAL\",\n  \"mobile\": \"9876543210\",\n  \"customer\": {\n    \"firstName\": \"Rahul\",\n    \"lastName\": \"Sharma\",\n    \"pan\": \"ABCDE1234F\",\n    \"dob\": \"1992-06-15\",\n    \"gender\": \"MALE\",\n    \"employmentType\": \"salaried\",\n    \"companyName\": \"Acme Solutions Pvt Ltd\",\n    \"personalEmail\": \"rahul.sharma@example.com\",\n    \"pinCode\": \"560001\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"addressL1\": \"Flat 402, Green Glen Layout, Bellandur\",\n    \"addressL2\": \"Near EcoWorld Tech Park\",\n    \"monthlyIncome\": 65000,\n    \"loanAmountRequired\": 150000,\n    \"termsAccepted\": true\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
