@@ -149,8 +149,15 @@
             "format": "email",
             "example": "rahul.sharma@example.com"
           },
+          "officialEmail": {
+            "type": "string",
+            "format": "email",
+            "description": "Optional official or work email address.",
+            "example": "rahul.sharma@acmesolutions.in"
+          },
           "termsAccepted": {
             "type": "boolean",
+            "description": "Must be true. Confirms explicit borrower consent for credit bureau checks and sharing profile data with lending partners.",
             "example": true
           },
           "pan": {
@@ -188,9 +195,15 @@
             "type": "number",
             "example": 4800000
           },
+          "loanAmountRequired": {
+            "type": "number",
+            "description": "Optional desired loan amount in INR.",
+            "example": 150000
+          },
           "companyName": {
             "type": "string",
-            "example": "Patel Industrial Solutions Pvt Ltd"
+            "description": "Required for ONLINE_BUSINESS (registered business / trade name); recommended for salaried applicants to maximize lender offer coverage.",
+            "example": "Acme Solutions Pvt Ltd"
           },
           "udyamNumber": {
             "type": "string",
@@ -207,6 +220,7 @@
           },
           "state": {
             "type": "string",
+            "description": "Valid full Indian state name (e.g. \"Karnataka\", \"Maharashtra\").",
             "example": "Karnataka"
           },
           "addressL1": {
@@ -272,10 +286,6 @@
             "type": "string",
             "pattern": "^[6-9]\\d{9}$",
             "example": "9876543210"
-          },
-          "loanAmount": {
-            "type": "number",
-            "example": 150000
           },
           "customer": {
             "$ref": "#/components/schemas/CustomerDetails"
@@ -360,10 +370,6 @@
             "type": "string",
             "pattern": "^[6-9]\\d{9}$",
             "example": "9876543210"
-          },
-          "loanAmount": {
-            "type": "number",
-            "example": 150000
           },
           "customer": {
             "$ref": "#/components/schemas/CustomerDetails"
@@ -500,7 +506,7 @@
                   "$ref": "#/components/schemas/LenderOffer"
                 }
               },
-              "loanStatement": {
+                "loanStatement": {
                 "type": "object",
                 "description": "Lender-confirmed loan statement and repayment schedule on completion",
                 "properties": {
@@ -511,6 +517,8 @@
                   "emi": { "type": "number", "example": 19500 },
                   "interestRate": { "type": "string", "example": "1% per day" },
                   "apr": { "type": "string", "example": "464.17%" },
+                  "tenure": { "type": "integer", "example": 12 },
+                  "processingFeesAmount": { "type": "number", "example": 2500 },
                   "firstDueDate": { "type": "string", "example": "2026-12-10T18:30:00.000Z" },
                   "kfsLink": { "type": "string", "example": "https://prod.credit.ondc.zapcash.aarthiklabs.com/loan/kfs/...pdf" }
                 }
@@ -1125,7 +1133,6 @@
                     "channel": "API_HOSTED",
                     "productCode": "ONLINE_PERSONAL",
                     "mobile": "9876543210",
-                    "loanAmount": 150000,
                     "customer": {
                       "firstName": "Rahul",
                       "lastName": "Sharma",
@@ -1133,7 +1140,9 @@
                       "dob": "1992-06-15",
                       "gender": "MALE",
                       "employmentType": "salaried",
+                      "companyName": "Acme Solutions Pvt Ltd",
                       "monthlyIncome": 65000,
+                      "loanAmountRequired": 150000,
                       "personalEmail": "rahul.sharma@example.com",
                       "pinCode": "560001",
                       "city": "Bengaluru",
@@ -1149,7 +1158,6 @@
                     "channel": "API_HOSTED",
                     "productCode": "ONLINE_SHORT_TERM",
                     "mobile": "9876543210",
-                    "loanAmount": 25000,
                     "customer": {
                       "firstName": "Ananya",
                       "lastName": "Verma",
@@ -1157,7 +1165,9 @@
                       "dob": "1997-09-20",
                       "gender": "FEMALE",
                       "employmentType": "salaried",
+                      "companyName": "Horizon Tech Services",
                       "monthlyIncome": 35000,
+                      "loanAmountRequired": 25000,
                       "personalEmail": "ananya.verma@example.com",
                       "pinCode": "110001",
                       "city": "New Delhi",
@@ -1173,7 +1183,6 @@
                     "channel": "API_HOSTED",
                     "productCode": "ONLINE_BUSINESS",
                     "mobile": "9876543210",
-                    "loanAmount": 1000000,
                     "customer": {
                       "firstName": "Vikram",
                       "lastName": "Patel",
@@ -1183,6 +1192,7 @@
                       "gender": "MALE",
                       "employmentType": "selfEmployed",
                       "annualIncome": 4800000,
+                      "loanAmountRequired": 1000000,
                       "personalEmail": "vikram.patel@example.com",
                       "udyamNumber": "UDYAM-KR-03-0123456",
                       "pinCode": "400051",
@@ -1199,15 +1209,16 @@
                     "channel": "API_HOSTED",
                     "productCode": "ONLINE_GOLD",
                     "mobile": "9876543210",
-                    "loanAmount": 200000,
                     "customer": {
                       "firstName": "Sunita",
                       "lastName": "Verma",
+                      "companyName": "Verma Jewellers",
                       "pan": "FGHIJ5678K",
                       "dob": "1988-04-10",
                       "gender": "FEMALE",
                       "employmentType": "selfEmployed",
                       "monthlyIncome": 40000,
+                      "loanAmountRequired": 200000,
                       "personalEmail": "sunita.verma@example.com",
                       "pinCode": "110024",
                       "city": "New Delhi",
@@ -1470,7 +1481,6 @@
                     "channel": "API_HEADLESS",
                     "productCode": "ONLINE_PERSONAL",
                     "mobile": "9876543210",
-                    "loanAmount": 150000,
                     "customer": {
                       "firstName": "Rahul",
                       "lastName": "Sharma",
@@ -1478,7 +1488,9 @@
                       "dob": "1992-06-15",
                       "gender": "MALE",
                       "employmentType": "salaried",
+                      "companyName": "Acme Solutions Pvt Ltd",
                       "monthlyIncome": 65000,
+                      "loanAmountRequired": 150000,
                       "personalEmail": "rahul.sharma@example.com",
                       "pinCode": "560001",
                       "city": "Bengaluru",
@@ -1494,7 +1506,6 @@
                     "channel": "API_HEADLESS",
                     "productCode": "ONLINE_SHORT_TERM",
                     "mobile": "9876543210",
-                    "loanAmount": 25000,
                     "customer": {
                       "firstName": "Ananya",
                       "lastName": "Verma",
@@ -1502,7 +1513,9 @@
                       "dob": "1997-09-20",
                       "gender": "FEMALE",
                       "employmentType": "salaried",
+                      "companyName": "Horizon Tech Services",
                       "monthlyIncome": 35000,
+                      "loanAmountRequired": 25000,
                       "personalEmail": "ananya.verma@example.com",
                       "pinCode": "110001",
                       "city": "New Delhi",
@@ -1518,7 +1531,6 @@
                     "channel": "API_HEADLESS",
                     "productCode": "ONLINE_BUSINESS",
                     "mobile": "9876543210",
-                    "loanAmount": 1000000,
                     "customer": {
                       "firstName": "Vikram",
                       "lastName": "Patel",
@@ -1528,6 +1540,7 @@
                       "gender": "MALE",
                       "employmentType": "selfEmployed",
                       "annualIncome": 4800000,
+                      "loanAmountRequired": 1000000,
                       "personalEmail": "vikram.patel@example.com",
                       "udyamNumber": "UDYAM-KR-03-0123456",
                       "pinCode": "400051",
@@ -1544,15 +1557,16 @@
                     "channel": "API_HEADLESS",
                     "productCode": "ONLINE_GOLD",
                     "mobile": "9876543210",
-                    "loanAmount": 200000,
                     "customer": {
                       "firstName": "Sunita",
                       "lastName": "Verma",
+                      "companyName": "Verma Jewellers",
                       "pan": "FGHIJ5678K",
                       "dob": "1988-04-10",
                       "gender": "FEMALE",
                       "employmentType": "selfEmployed",
                       "monthlyIncome": 40000,
+                      "loanAmountRequired": 200000,
                       "personalEmail": "sunita.verma@example.com",
                       "pinCode": "110024",
                       "city": "New Delhi",

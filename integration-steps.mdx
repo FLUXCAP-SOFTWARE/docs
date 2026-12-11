@@ -53,19 +53,20 @@ POST {baseURL}/v1/partner/journey/initiate
 | `pan` | string | Yes | Standard 10-character PAN format (`ABCDE1234F`) |
 | `dob` | string | Yes | Date of birth in `YYYY-MM-DD` format (e.g. `1992-06-15`) |
 | `gender` | string | Yes | `"MALE"`, `"FEMALE"`, or `"OTHER"` |
-| `personalEmail` | string | Yes | Valid email address |
+| `personalEmail` | string | Yes | Valid personal email address |
+| `officialEmail` | string | No | Optional official / work email address |
 | `employmentType` | string | Yes | `"salaried"` or `"selfEmployed"` (Must be `"selfEmployed"` for Business Loans) |
 | `monthlyIncome` / `annualIncome` | number | Yes | Provide `monthlyIncome` for personal/pocket loans; `annualIncome` for business loans |
+| `companyName` | string | Conditional | Required for `"ONLINE_BUSINESS"` (registered business / trade name); recommended for salaried applicants to maximize lender offer coverage |
 | `pinCode` | string | Yes | 6-digit residential / operational PIN code |
 | `city` | string | Yes | City name (e.g. `"Bengaluru"`) |
-| `state` | string | Yes | State name (e.g. `"Karnataka"`) |
+| `state` | string | Yes | Valid full Indian state name (e.g. `"Karnataka"`, `"Maharashtra"` — avoid abbreviations) |
 | `addressL1` | string | Yes | Residential / operational address line 1 |
 | `addressL2` | string | No | Landmark or building name (optional) |
-| `companyName` | string | Conditional | Required for `"ONLINE_BUSINESS"` (Registered trade or enterprise name) |
-| `loanAmountRequired` | number | No | Desired initial loan amount (optional at initiation) |
-| `termsAccepted` | boolean | Yes | Must be `true` |
+| `loanAmountRequired` | number | No | Desired loan amount in INR (e.g. `150000`); optional at initiation |
+| `termsAccepted` | boolean | Yes | Must be `true`. Confirms explicit borrower consent for credit bureau checks and sharing profile data with lending partners. |
 
-> **Note on Loan Amount:** `loanAmount` is not mandatory at initiation. Borrowers are evaluated by lenders for their maximum eligible sanctioned credit limit. When selecting an offer (`SELECT_OFFER` in Headless or on the hosted UI), specifying the desired `loanAmount` within the approved range is mandatory.
+> **Note on Loan Amount:** `customer.loanAmountRequired` is optional at initiation. Borrowers are evaluated by lenders for their maximum eligible sanctioned credit limit. When selecting an offer (`SELECT_OFFER` in Headless or on the hosted UI), specifying the desired `loanAmount` within the approved range is mandatory.
 
 ### Example cURL — Initiate Journey
 
@@ -88,7 +89,9 @@ curl --request POST \
       "dob": "1992-06-15",
       "gender": "MALE",
       "employmentType": "salaried",
+      "companyName": "Acme Solutions Pvt Ltd",
       "monthlyIncome": 65000,
+      "loanAmountRequired": 150000,
       "personalEmail": "rahul.sharma@example.com",
       "pinCode": "560001",
       "city": "Bengaluru",
