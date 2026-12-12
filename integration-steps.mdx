@@ -57,16 +57,14 @@ POST {baseURL}/v1/partner/journey/initiate
 | `officialEmail` | string | No | Optional official / work email address |
 | `employmentType` | string | Yes | `"salaried"` or `"selfEmployed"` (Must be `"selfEmployed"` for Business Loans) |
 | `monthlyIncome` / `annualIncome` | number | Yes | Provide `monthlyIncome` for personal/pocket loans; `annualIncome` for business loans |
-| `companyName` | string | Conditional | Required for `"ONLINE_BUSINESS"` (registered business / trade name); required alongside `addressL1`, `addressL2`, `city`, and `state` for full multi-lender offer coverage on Personal & Pocket loans |
+| `companyName` | string | Yes | Current employer name (salaried) or registered business / trade name (`ONLINE_BUSINESS` / self-employed) |
 | `pinCode` | string | Yes | 6-digit residential / operational PIN code |
 | `city` | string | Yes | City name (e.g. `"Bengaluru"`) |
 | `state` | string | Yes | Valid full Indian state name (e.g. `"Karnataka"`, `"Maharashtra"` — avoid abbreviations) |
 | `addressL1` | string | Yes | Residential / operational address line 1 |
-| `addressL2` | string | Conditional | Area, locality, or landmark (required alongside `addressL1`, `city`, `state`, and `companyName` for full multi-lender offer coverage on Personal & Pocket loans) |
+| `addressL2` | string | Yes | Area, locality, or landmark |
 | `loanAmountRequired` | number | No | Desired loan amount in INR (e.g. `150000`); optional at initiation |
 | `termsAccepted` | boolean | Yes | Must be `true`. Confirms explicit borrower consent for credit bureau checks and sharing profile data with lending partners. |
-
-> **Note on Multi-Lender Coverage:** Requests for `ONLINE_PERSONAL` and `ONLINE_SHORT_TERM` that omit `addressL1`, `addressL2`, `city`, `state`, or `companyName` remain backward-compatible across core lenders, while the specific lender group requiring those attributes returns a `status: "FAILED"` (`errorCode: 400`) validation object listing the omitted fields.
 
 > **Note on Loan Amount:** `customer.loanAmountRequired` is optional at initiation. Borrowers are evaluated by lenders for their maximum eligible sanctioned credit limit. When selecting an offer (`SELECT_OFFER` in Headless or on the hosted UI), specifying the desired `loanAmount` within the approved range is mandatory.
 

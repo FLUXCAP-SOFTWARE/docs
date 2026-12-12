@@ -90,11 +90,10 @@ GET /api/v1/partner/products
 
 Required applicant parameters inside the `customer` object:
 - `firstName`, `lastName` (Mandatory; must match PAN)
-- `pan`, `dob`, `gender`, `personalEmail`, `pinCode`, `city`, `addressL1`, `termsAccepted` (Mandatory; `termsAccepted` must be `true`)
+- `pan`, `dob`, `gender`, `personalEmail`, `pinCode`, `city`, `addressL1`, `addressL2`, `termsAccepted` (Mandatory; `termsAccepted` must be `true`)
 - `state`: Valid full Indian state name (e.g. `"Karnataka"`, `"Maharashtra"`) (Mandatory)
 - `employmentType`: `"salaried"` or `"selfEmployed"` (Mandatory)
-- `companyName`: Current employer name or business / trade name (Recommended for salaried/self-employed applicants to maximize lender offer coverage)
-- `addressL2`: Area, locality, or landmark (Recommended alongside `addressL1`, `city`, and `state` for full multi-lender offer coverage)
+- `companyName`: Current employer name or business / trade name (Mandatory)
 - `monthlyIncome` (or `annualIncome`) (Mandatory, any one)
 - `loanAmountRequired`: Desired loan amount in INR (Optional)
 

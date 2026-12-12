@@ -133,6 +133,8 @@
           "city",
           "state",
           "addressL1",
+          "addressL2",
+          "companyName",
           "termsAccepted"
         ],
         "properties": {
@@ -202,7 +204,7 @@
           },
           "companyName": {
             "type": "string",
-            "description": "Required for ONLINE_BUSINESS (registered business / trade name); recommended for salaried applicants to maximize lender offer coverage.",
+            "description": "Current employer name (salaried) or registered business / trade name (self-employed / business loans).",
             "example": "Acme Solutions Pvt Ltd"
           },
           "udyamNumber": {
@@ -229,7 +231,7 @@
           },
           "addressL2": {
             "type": "string",
-            "description": "Area, locality, or landmark (recommended alongside addressL1, city, state, and companyName for full multi-lender offer coverage).",
+            "description": "Area, locality, or landmark.",
             "example": "Near EcoWorld Tech Park"
           }
         }
@@ -1175,6 +1177,7 @@
                       "city": "New Delhi",
                       "state": "Delhi",
                       "addressL1": "Connaught Place",
+                      "addressL2": "Block B, Inner Circle",
                       "termsAccepted": true
                     }
                   }
@@ -1201,6 +1204,7 @@
                       "city": "Mumbai",
                       "state": "Maharashtra",
                       "addressL1": "Unit 12, Ground Floor, Bandra Kurla Complex",
+                      "addressL2": "Near NSE Building",
                       "termsAccepted": true
                     }
                   }
@@ -1524,6 +1528,7 @@
                       "city": "New Delhi",
                       "state": "Delhi",
                       "addressL1": "Connaught Place",
+                      "addressL2": "Block B, Inner Circle",
                       "termsAccepted": true
                     }
                   }
@@ -1550,6 +1555,7 @@
                       "city": "Mumbai",
                       "state": "Maharashtra",
                       "addressL1": "Unit 12, Ground Floor, Bandra Kurla Complex",
+                      "addressL2": "Near NSE Building",
                       "termsAccepted": true
                     }
                   }
